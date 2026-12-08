@@ -5,6 +5,7 @@ Each number is also a git tag (`v1`, `v2`, ...) on GitHub, so the exact files ar
 
 | Version | Date | What changed | Commit |
 |---|---|---|---|
+| v7 | 8 Dec 2026 | Big screens: content box wider (1320px) and the whole site a little bigger on 1800px+ monitors, so it no longer sits in a small strip in the middle. New Reviews page (reviews.html) with a Write a review form (short share link: /review), latest 3 reviews on the homepage, Reviews link in header, mobile menu and footer. Reviews come from the Google Sheet "BD Website Reviews Form (Responses)": only rows marked "Show on website? = Yes" appear. Old hidden sample testimonials removed. (Git tag v7 could not be pushed from the Claude session; it exists on the commit locally.) | c00f214 |
 | v6 | 26 Nov 2026 | Rajasthan Trip and Royal Rajasthan Odyssey merged into one trip "The Royal Rajasthan Odyssey" (Jal Mahal photo, renamed on all pages and forms). Jaipur Weekend card shows the Amer Fort elephant photo. Homepage top photo card removed (text-only hero). | 4014806 |
 | v5 | 26 Nov 2026 | Char Dham card: new five-temple image (Yamunotri, Gangotri, Kedarnath, Badrinath, Dhari Devi), card labels moved to the bottom. | 2537f8f |
 | v4 | 26 Nov 2026 | SEO: Rajasthan-first homepage title and description, business and trip data for Google, trip share images. Lighter photos (720px versions, small header logo). | 103dd33 |
