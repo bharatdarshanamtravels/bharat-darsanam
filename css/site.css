@@ -62,7 +62,8 @@ h1, h2, h3 { font-family: var(--font); line-height: 1.12; letter-spacing: -0.02e
 .menu-foot { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 14px; }
 .menu-foot a { border: 0; padding: 4px; font-size: 13px; font-weight: 500; color: var(--muted); }
 @media (max-width: 400px) { .wa-txt { display: none; } .nav .btn { padding: 9px 12px; } .logo { font-size: 15px; gap: 8px; } .logo img { width: 34px; height: 34px; } .nav-right { gap: 6px; } }
-@media (min-width: 1080px) { .nav-links { display: flex; } .menu-btn, .menu { display: none !important; } }
+@media (min-width: 1080px) { .nav-links { display: flex; } .nav-links a { white-space: nowrap; } .menu-btn, .menu { display: none !important; } }
+@media (min-width: 1080px) and (max-width: 1439px) { .nav-links { gap: 14px; font-size: 14px; } }
 
 /* Hero */
 .hero { padding: 20px 0 8px; }
@@ -229,3 +230,42 @@ tr:last-child td { border-bottom: 0; }
 @media (min-width: 640px) { .cols { grid-template-columns: 1fr 1fr; } }
 .cols > div { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 4px 16px 14px; }
 .trip-tag { font-size: 13px; font-weight: 600; color: var(--accent); }
+
+/* ── Reviews (homepage section + reviews page) ── */
+.rv-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 680px) { .rv-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1000px) { .rv-grid { grid-template-columns: repeat(3, 1fr); } }
+.review { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+.review .stars { color: var(--warm); font-size: 18px; letter-spacing: 2px; line-height: 1; }
+.review .stars .off { color: var(--line); }
+.review blockquote { color: #3A4240; font-size: 15.5px; white-space: pre-line; overflow-wrap: anywhere; }
+.review.clamp blockquote { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+.review .who { display: flex; align-items: center; gap: 10px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); }
+.review .av { width: 38px; height: 38px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-dark); display: grid; place-items: center; font-weight: 700; flex: none; }
+.review .who b { display: block; color: var(--deep); font-weight: 600; line-height: 1.3; }
+.review .who small { display: block; color: var(--muted); font-size: 13px; line-height: 1.4; }
+.review .trip-tag { margin-top: -2px; }
+.rv-summary { display: inline-flex; align-items: center; gap: 8px; background: var(--warm-soft); color: var(--warm-ink); font-weight: 600; font-size: 15px; padding: 6px 14px; border-radius: 999px; margin-top: 14px; }
+.rv-summary[hidden] { display: none; }
+.rv-empty { background: #fff; border: 1px dashed var(--line); border-radius: var(--radius); padding: 28px 20px; text-align: center; color: var(--muted); }
+.rv-empty h3 { font-size: 20px; margin-bottom: 6px; }
+.rv-empty .btn { margin-top: 14px; }
+.rv-status { color: var(--muted); font-size: 15px; padding: 8px 0; }
+.rv-head { padding: 32px 0 8px; }
+.rv-head h1 { font-size: clamp(32px, 7vw, 52px); font-weight: 800; margin: 8px 0 10px; }
+.rv-head .lead { max-width: 620px; }
+.rv-head .hero-cta { margin: 18px 0 0; }
+@media (min-width: 860px) { .rv-head { padding: 56px 0 8px; } }
+.rv-write { display: grid; gap: 24px; }
+@media (min-width: 900px) { .rv-write { grid-template-columns: 0.8fr 1.2fr; gap: 48px; align-items: start; } }
+.rv-write .note { color: var(--muted); }
+.rv-write .note li + li { margin-top: 6px; }
+.rv-write .note ul { padding-left: 20px; margin-top: 12px; }
+.star-input { display: inline-flex; flex-direction: row-reverse; gap: 4px; border: 0; padding: 0; margin: 0; }
+.star-input input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.star-input label { font-size: 34px; line-height: 1; color: var(--line); cursor: pointer; margin: 0 !important; padding: 0 2px; transition: color .15s; }
+.star-input label:hover, .star-input label:hover ~ label, .star-input input:checked ~ label { color: var(--warm); }
+.star-input input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.field-hint { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.check { display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; font-size: 14px; color: #3A4240; }
+.check input { width: 18px; height: 18px; margin-top: 3px; flex: none; accent-color: var(--accent); }
