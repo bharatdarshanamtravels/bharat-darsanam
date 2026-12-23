@@ -5,6 +5,7 @@ Each number is also a git tag (`v1`, `v2`, ...) on GitHub, so the exact files ar
 
 | Version | Date | What changed | Commit |
 |---|---|---|---|
+| v10 | 23 Dec 2026 | New logo and browser tab icon, same as our Instagram (redrawn sharp from the Instagram picture). | df33370 |
 | v9 | 23 Dec 2026 | Computers: "Opening in 2027" box now has two columns, with each Pre-book button (soft teal) right under its own trip. Phone layout unchanged. | ba9e28e |
 | v8 | 23 Dec 2026 | Homepage: about 8 phone screens instead of 13. Closed trips are a short "Opening in 2027" list, new "Meet your local guide" block, Reviews section hidden until a real review is approved, claims without proof removed, dark box at the end removed, easier taps and clearer form borders. Light scroll animations and a swipeable fan photo gallery. | 5afd05e |
 | v7 | 8 Dec 2026 | Big screens: content box wider (1320px) and the whole site a little bigger on 1800px+ monitors, so it no longer sits in a small strip in the middle. New Reviews page (reviews.html) with a Write a review form (short share link: /review), latest 3 reviews on the homepage, Reviews link in header, mobile menu and footer. Reviews come from the Google Sheet "BD Website Reviews Form (Responses)": only rows marked "Show on website? = Yes" appear. Old hidden sample testimonials removed. | c00f214 |
