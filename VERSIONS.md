@@ -5,6 +5,7 @@ Each number is also a git tag (`v1`, `v2`, ...) on GitHub, so the exact files ar
 
 | Version | Date | What changed | Commit |
 |---|---|---|---|
+| v14 | 23 Dec 2026 | New picture footers that match each page: all India from dawn to night (Home), Udaipur lake (Rajasthan Odyssey), desert and fort (Jaipur Weekend), one river across India (Reviews and Contact), India in the mist (policy pages). | 32f1f59 |
 | v13 | 23 Dec 2026 | New animations: headings rise word by word, trip card photos move gently on scroll, the story text lights up, the gallery opens like a fan, and the Odyssey trip photos appear one by one. | 8788416 |
 | v12 | 23 Dec 2026 | Photo of Gajendra in "Meet your local guide", 2 guest photos in the homepage gallery, and 4 more trip photos on the Rajasthan Odyssey page. | c0853b3 |
 | v11 | 23 Dec 2026 | Real photos from our Udaipur trip: 4 new ones in the homepage gallery, and a "From our last trip" section with a silent boat video on the Rajasthan Odyssey page. | 6b7e7f7 |
