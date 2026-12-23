@@ -5,6 +5,7 @@ Each number is also a git tag (`v1`, `v2`, ...) on GitHub, so the exact files ar
 
 | Version | Date | What changed | Commit |
 |---|---|---|---|
+| v11 | 23 Dec 2026 | Real photos from our Udaipur trip: 4 new ones in the homepage gallery, and a "From our last trip" section with a silent boat video on the Rajasthan Odyssey page. | 6b7e7f7 |
 | v10 | 23 Dec 2026 | New logo and browser tab icon, same as our Instagram (redrawn sharp from the Instagram picture). | df33370 |
 | v9 | 23 Dec 2026 | Computers: "Opening in 2027" box now has two columns, with each Pre-book button (soft teal) right under its own trip. Phone layout unchanged. | ba9e28e |
 | v8 | 23 Dec 2026 | Homepage: about 8 phone screens instead of 13. Closed trips are a short "Opening in 2027" list, new "Meet your local guide" block, Reviews section hidden until a real review is approved, claims without proof removed, dark box at the end removed, easier taps and clearer form borders. Light scroll animations and a swipeable fan photo gallery. | 5afd05e |
