@@ -301,7 +301,24 @@ tr:last-child td { border-bottom: 0; }
 .facts li { background: var(--accent-soft); color: var(--accent-dark); border-radius: 999px; padding: 4px 12px; font-size: 14px; font-weight: 600; margin: 0 !important; }
 .day { border-left: 3px solid var(--warm); padding: 2px 0 2px 14px; margin: 14px 0; }
 .day h3 { margin: 0; }
-.cols { display: grid; gap: 16px; grid-template-columns: 1fr; }
+/* Day-wise plan: tap a day to open it */
+.plan { display: grid; gap: 10px; margin: 16px 0; }
+.plan-day { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
+.plan-day[open] { border-color: var(--accent); }
+.plan-day summary { display: flex; align-items: center; gap: 12px; padding: 14px 16px; cursor: pointer; list-style: none; border-radius: var(--radius); }
+.plan-day summary::-webkit-details-marker { display: none; }
+.plan-day summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: -5px 4px 0 auto; border: solid var(--accent); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+.plan-day[open] summary::after { transform: rotate(225deg); margin-top: 5px; }
+.plan-day .n { flex: none; background: var(--accent-soft); color: var(--accent-dark); font-size: 14px; font-weight: 700; padding: 5px 11px; border-radius: 999px; }
+.plan-day .t b { display: block; color: var(--deep); font-size: 17px; font-weight: 700; line-height: 1.3; }
+.plan-day .t small { display: block; color: var(--muted); font-size: 14px; }
+.plan-body { padding: 0 16px 16px; }
+.page .times { list-style: none; padding: 0; margin: 12px 0 0; }
+.times li { padding: 9px 0; border-top: 1px solid var(--line); margin: 0 !important; }
+.times b { display: block; color: var(--accent-dark); font-size: 14px; font-weight: 700; }
+@media (min-width: 560px) { .times li { display: grid; grid-template-columns: 128px 1fr; gap: 12px; } .times b { font-size: 15px; } }
+.page .day-note { background: var(--bg-alt); border-radius: 12px; padding: 10px 14px; font-size: 15px; margin-top: 10px; }
+.cols { display: grid; gap: 16px; grid-template-columns: 1fr; margin: 14px 0; }
 @media (min-width: 640px) { .cols { grid-template-columns: 1fr 1fr; } }
 .cols > div { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 4px 16px 14px; }
 .trip-tag { font-size: 13px; font-weight: 600; color: var(--accent); }
