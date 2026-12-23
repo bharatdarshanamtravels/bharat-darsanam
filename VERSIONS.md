@@ -5,6 +5,7 @@ Each number is also a git tag (`v1`, `v2`, ...) on GitHub, so the exact files ar
 
 | Version | Date | What changed | Commit |
 |---|---|---|---|
+| v17 | 23 Dec 2026 | Browsers now load the newest design files after every update, so pages no longer look broken from an old saved copy. No change in how the site looks. | 6b7a458 |
 | v16 | 23 Dec 2026 | Full 8-day itinerary on the Rajasthan Odyssey page, with what's included, add-ons and packing notes. The moon in the Home and Odyssey footers no longer has a dark shadow. | 963e5df |
 | v15 | 23 Dec 2026 | Office address changed from Sikar to the new Jaipur address (Home, Contact and the details Google reads). Contact page boxes are now in two neat columns, so the email fits. | 12feeee |
 | v14 | 23 Dec 2026 | New picture footers that match each page: all India from dawn to night (Home), Udaipur lake (Rajasthan Odyssey), desert and fort (Jaipur Weekend), one river across India (Reviews and Contact), India in the mist (policy pages). | 32f1f59 |
