@@ -121,6 +121,8 @@
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
       .then(function (text) {
         var list = toReviews(parseCSV(text));
+        // Homepage: the whole section stays hidden until there is a real review.
+        document.querySelectorAll('[data-reviews-section]').forEach(function (s) { s.hidden = !list.length; });
         boxes.forEach(function (box) {
           var limit = parseInt(box.getAttribute('data-limit') || '0', 10);
           var home = box.getAttribute('data-reviews') === 'latest';
