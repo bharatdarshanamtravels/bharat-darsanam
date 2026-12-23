@@ -283,6 +283,7 @@ th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--li
 th { background: var(--accent-soft); color: var(--deep); }
 tr:last-child td { border-bottom: 0; }
 .cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: 16px 0; }
+@media (min-width: 600px) { .cards.two { grid-template-columns: 1fr 1fr; } .cards.two .wide { grid-column: 1 / -1; } }
 .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
 .card b { display: block; color: var(--muted); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
 .trip-hero { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); margin-bottom: 20px; }
