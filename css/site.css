@@ -121,6 +121,7 @@ section { padding: 56px 0; }
 
 /* Local guide block (sits beside the Rajasthan cards on big screens) */
 .guide { background: var(--accent-soft); border-radius: var(--radius); padding: 24px 20px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 10px; }
+.guide img { width: 104px; height: 104px; border-radius: 50%; object-fit: cover; object-position: 20% 25%; }
 .guide h3 { font-size: 24px; font-weight: 700; }
 .guide p { color: var(--ink); }
 .guide .btn { margin-top: 6px; }
