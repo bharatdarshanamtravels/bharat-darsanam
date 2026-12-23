@@ -271,6 +271,13 @@ tr:last-child td { border-bottom: 0; }
 .price-box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; background: #fff; border: 1.5px solid var(--accent); border-radius: var(--radius); padding: 16px 18px; margin: 20px 0; }
 .price-box .from { font-size: 14px; color: var(--muted); }
 .price-box .amt { font-size: 30px; font-weight: 800; color: var(--deep); line-height: 1.1; }
+/* Real trip photos and one silent clip on a trip page */
+.moments { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+.moments video { grid-column: 1 / -1; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); background: var(--deep); display: block; }
+.moments figure { margin: 0; }
+.moments img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); display: block; }
+.moments figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; }
+@media (min-width: 700px) { .moments { grid-template-columns: repeat(4, 1fr); } }
 .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 16px; padding: 0 !important; list-style: none; }
 .facts li { background: var(--accent-soft); color: var(--accent-dark); border-radius: 999px; padding: 4px 12px; font-size: 14px; font-weight: 600; margin: 0 !important; }
 .day { border-left: 3px solid var(--warm); padding: 2px 0 2px 14px; margin: 14px 0; }
