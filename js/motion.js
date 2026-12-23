@@ -1,6 +1,7 @@
-/* Bharat Darshanam Travels: homepage animations.
+/* Bharat Darshanam Travels: animations for the homepage and trip photos.
  * 1. Cards, headings and photos appear gently on scroll.
- * 2. The photo gallery becomes a fan you can swipe.
+ * 2. The photo gallery becomes a fan you can swipe. It opens out from a stack.
+ * 3. Headings rise word by word, and the story text lights up as you scroll.
  * No libraries. If this file fails to load, the page still shows everything
  * (the gallery stays a simple sideways strip). People who turn on "reduce
  * motion" on their phone get no scroll animations and no sliding.
@@ -8,10 +9,37 @@
 (function () {
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Put every word of an element in its own span, so words can move one by one.
+  function words(el, wrap) {
+    var i = 0;
+    var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    var nodes = [];
+    while (walk.nextNode()) nodes.push(walk.currentNode);
+    nodes.forEach(function (node) {
+      var bits = document.createDocumentFragment();
+      node.textContent.split(/(\s+)/).forEach(function (t) {
+        if (!t.trim()) { if (t) bits.appendChild(document.createTextNode(' ')); return; }
+        var s = document.createElement('span');
+        s.className = wrap;
+        s.style.setProperty('--i', i++);
+        if (wrap === 'w') s.appendChild(document.createElement('span')).textContent = t;
+        else s.textContent = t;
+        bits.appendChild(s);
+      });
+      node.replaceWith(bits);
+    });
+    el.style.setProperty('--n', i);
+  }
+  if (!calm) {
+    document.querySelectorAll('.sec-head h2, .founder blockquote').forEach(function (h) { words(h, 'w'); });
+    var story = document.querySelector('.founder blockquote + p');
+    if (story && window.CSS && CSS.supports('animation-timeline: view()')) { words(story, 'lit'); story.classList.add('story'); }
+  }
+
   // ── 1. Appear on scroll ──
   if (!calm && 'IntersectionObserver' in window) {
     var items = document.querySelectorAll(
-      '#trips .group-title, .trip, .guide, .season, .founder > *, .why li, #about .sec-head, #gallery .sec-head, .contact-grid > *'
+      '#trips .group-title, .trip, .guide, .season, .founder > *, .why li, #about .sec-head, #gallery .sec-head, .contact-grid > *, .moments figure'
     );
     var io = new IntersectionObserver(function (entries) {
       var n = 0;
@@ -26,8 +54,8 @@
       if (el.getBoundingClientRect().top < window.innerHeight) return; // already on screen: leave it alone
       el.classList.add('pre');
       el.addEventListener('animationend', function (e) {
-        // wait for the slower photo animation inside a card before cleaning up
-        var last = el.querySelector('.trip-img img') || el;
+        // wait for the slower photo or last word inside before cleaning up
+        var last = el.querySelector('.trip-img img') || Array.prototype.slice.call(el.querySelectorAll('.w > span')).pop() || el;
         if (e.target === last) el.classList.remove('pre', 'go');
       });
       io.observe(el);
@@ -130,4 +158,17 @@
   if (wide.addEventListener) wide.addEventListener('change', function () { place(); });
 
   go(0);
+
+  // Start as a stack of photos and fan out the first time it is on screen.
+  if (!calm && 'IntersectionObserver' in window && strip.getBoundingClientRect().top > window.innerHeight) {
+    strip.classList.add('stack');
+    var opener = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      opener.disconnect();
+      strip.classList.add('opening');
+      strip.classList.remove('stack');
+      setTimeout(function () { strip.classList.remove('opening'); }, 1000);
+    }, { rootMargin: '100000px 0px -30% 0px' });
+    opener.observe(strip);
+  }
 })();
