@@ -54,4 +54,11 @@ Website of Bharat Darshanam Travels (bharatdarshanamtravels.com). Tagline: "Jour
 - Never commit secrets (API keys, payment gateway keys). Use environment variables.
 - Suggest a better library, tool or repo if one would clearly do the job better.
 - Keep sessions focused to save usage: one change list per session.
-- Reply in bullet points; Hinglish is fine.
+- Reply in bullet points, in very easy language; Hinglish is fine.
+- More than one computer is used: get the latest from GitHub before starting any change.
+- Preview first: show every website change in a local preview, then wait for me to say "Push now" before it goes live.
+- When a push changes CSS, JS or a replaced image, set `?v=N` on those links in all HTML pages to the new version number. Browsers keep old files, so pages can look broken without this.
+- After each push, check that the live files match the new version and that all pages open.
+- SEO on every new or changed page: a title under about 60 characters, a description, one main heading with words people search, structured data, internal links, image alt text and the sitemap.
+- No em dash and no emojis in website text.
+- Update memory after website changes.
