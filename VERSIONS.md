@@ -5,6 +5,7 @@ Each number is also a git tag (`v1`, `v2`, ...) on GitHub, so the exact files ar
 
 | Version | Date | What changed | Commit |
 |---|---|---|---|
+| v19 | 24 Dec 2026 | Better for Google: clearer trip titles and headings, common questions on both trip pages, "8 days" everywhere, links between trip pages, smaller photos and a "page not found" page. | 363468d |
 | v18 | 24 Dec 2026 | Help for Google: descriptions no longer say "from Sikar", a bigger version of the new icon is linked, and sitemap dates are updated. Pages look the same. | f2f8467 |
 | v17 | 23 Dec 2026 | Browsers now load the newest design files after every update, so pages no longer look broken from an old saved copy. No change in how the site looks. | 6b7a458 |
 | v16 | 23 Dec 2026 | Full 8-day itinerary on the Rajasthan Odyssey page, with what's included, add-ons and packing notes. The moon in the Home and Odyssey footers no longer has a dark shadow. | 963e5df |
