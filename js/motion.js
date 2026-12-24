@@ -55,8 +55,10 @@
       el.classList.add('pre');
       el.addEventListener('animationend', function (e) {
         // wait for the slower photo or last word inside before cleaning up
-        var last = el.querySelector('.trip-img img') || Array.prototype.slice.call(el.querySelectorAll('.w > span')).pop() || el;
-        if (e.target === last) el.classList.remove('pre', 'go');
+        var last = el.querySelector('.trip-img img, .g-main') || Array.prototype.slice.call(el.querySelectorAll('.w > span')).pop() || el;
+        if (e.target !== last) return;
+        el.classList.remove('pre', 'go');
+        if (el.classList.contains('guide')) el.classList.add('met'); // the message button glows twice
       });
       io.observe(el);
     });

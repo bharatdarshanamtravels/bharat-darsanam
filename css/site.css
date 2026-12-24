@@ -66,6 +66,16 @@ h1, h2, h3 { font-family: var(--font); line-height: 1.12; letter-spacing: -0.02e
 @media (min-width: 1080px) { .nav-links { display: flex; } .nav-links a { white-space: nowrap; } .menu-btn, .menu { display: none !important; } }
 @media (min-width: 1080px) and (max-width: 1439px) { .nav-links { gap: 14px; font-size: 14px; } }
 
+/* "Rajasthan Trips" list in the computer header */
+.nav-drop { position: relative; }
+.nav-drop > a::after { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 0 3px 7px; border: solid currentColor; border-width: 0 1.8px 1.8px 0; transform: rotate(45deg); }
+.drop { position: absolute; top: 100%; left: -18px; min-width: 292px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 18px 44px rgba(8,57,58,.14); padding: 8px; margin-top: 10px; visibility: hidden; opacity: 0; transform: translateY(-6px); transition: opacity .18s, transform .18s, visibility 0s .18s; }
+.drop::before { content: ""; position: absolute; inset: -22px 0 100% 0; }
+.nav-drop:hover .drop, .nav-drop:focus-within .drop { visibility: visible; opacity: 1; transform: none; transition: opacity .18s, transform .18s; }
+.drop a { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 12px; border-radius: 10px; color: var(--deep); font-size: 15px; }
+.drop a small { color: var(--muted); font-size: 13px; font-weight: 400; }
+.drop a:hover, .drop a.on { background: var(--accent-soft); }
+
 /* Hero */
 .hero { padding: 20px 0 8px; }
 .hero-grid { display: grid; gap: 24px; }
@@ -119,13 +129,28 @@ section { padding: 56px 0; }
 .price b.sm { font-size: 17px; }
 .trip-foot .btn { padding: 10px 16px; font-size: 14px; min-height: 44px; }
 
-/* Local guide block (sits beside the Rajasthan cards on big screens) */
-.guide { background: var(--accent-soft); border-radius: var(--radius); padding: 24px 20px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 10px; }
-.guide img { width: 104px; height: 104px; border-radius: 50%; object-fit: cover; object-position: 20% 25%; }
-.guide h3 { font-size: 24px; font-weight: 700; }
-.guide p { color: var(--ink); }
-.guide .btn { margin-top: 6px; }
-@media (min-width: 640px) and (max-width: 979px) { .guide { grid-column: 1 / -1; } }
+/* Local guide panel under the Rajasthan cards: one photo and one big button */
+.guide { background: var(--deep); color: #fff; border-radius: 24px; padding: 28px 20px 30px; margin-top: 28px; display: grid; gap: 30px; overflow: hidden; }
+.guide-photos { position: relative; width: min(270px, 84%); margin: 0 auto; }
+.g-main { position: relative; margin: 0; transform: rotate(1.5deg); }
+.g-main img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); border: 4px solid #fff; }
+.g-main figcaption { position: absolute; left: 14px; bottom: 14px; background: rgba(8,57,58,.88); color: #fff; font-size: 13px; font-weight: 600; padding: 4px 11px; border-radius: 999px; }
+.guide h3 { font-size: clamp(27px, 5vw, 40px); font-weight: 800; color: #fff; margin-bottom: 12px; }
+.guide p { color: #D5E5E2; font-size: 17px; max-width: 46ch; }
+.guide p + p { margin-top: 8px; }
+.guide strong { color: #fff; }
+.guide-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 22px; }
+.guide-btn { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 20px 6px 6px; border-radius: 999px; background: var(--warm); color: var(--deep); font-size: 17px; font-weight: 700; white-space: nowrap; }
+.gb-ico { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--deep); color: #fff; }
+.gb-ico::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 50%; background: inherit; }
+.gb-ico .ico { width: 23px; height: 23px; }
+.gb-txt, .gb-arrow { position: relative; }
+.guide-more { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center; }
+.guide :focus-visible { outline-color: #fff; outline-offset: 3px; }
+@media (min-width: 760px) {
+  .guide { grid-template-columns: 0.9fr 1.1fr; align-items: center; gap: 48px; padding: 44px 48px; }
+  .guide-photos { width: min(320px, 100%); }
+}
 
 /* Closed trips: short "Opening in 2027" list */
 .season { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 18px 6px; }
@@ -302,6 +327,13 @@ tr:last-child td { border-bottom: 0; }
 .facts li { background: var(--accent-soft); color: var(--accent-dark); border-radius: 999px; padding: 4px 12px; font-size: 14px; font-weight: 600; margin: 0 !important; }
 .day { border-left: 3px solid var(--warm); padding: 2px 0 2px 14px; margin: 14px 0; }
 .day h3 { margin: 0; }
+.page .hero-cap { font-size: 14px; color: var(--muted); margin: -12px 0 18px; }
+/* Links to the other trips at the end of a trip page */
+.more-trips { display: grid; gap: 10px; margin: 14px 0; }
+@media (min-width: 560px) { .more-trips { grid-template-columns: 1fr 1fr; } }
+.page .more-trips a { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 13px 16px; text-decoration: none; transition: border-color .2s, background .2s; }
+.page .more-trips a:hover { border-color: var(--accent); background: var(--accent-soft); }
+.more-trips small { color: var(--muted); font-size: 14px; white-space: nowrap; }
 /* Day-wise plan: tap a day to open it */
 .plan { display: grid; gap: 10px; margin: 16px 0; }
 .plan-day { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
@@ -385,6 +417,24 @@ tr:last-child td { border-bottom: 0; }
   .trip-img img { transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
   .trip:hover .trip-img img { transform: scale(1.04); }
 }
+/* Guide panel: the photo settles in, and the button fills and points on hover */
+@media (prefers-reduced-motion: no-preference) {
+  .guide.pre.go .g-main { animation: g-main .8s cubic-bezier(.22, 1, .36, 1) backwards; }
+  .guide.met .guide-btn { animation: ring 1.5s ease-out .2s 2; }
+  .g-main { transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
+  .gb-ico::before { transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
+  .guide-btn { transition: color .25s, transform .15s; }
+  .guide-btn:active { transform: scale(.97); }
+  .gb-arrow, .gb-ico .ico { transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
+}
+@media (hover: hover) {
+  .guide-btn:hover { color: #fff; }
+  .guide-btn:hover .gb-ico { background: none; }
+  .guide-btn:hover .gb-ico::before { background: var(--accent); transform: scale(14); }
+  .guide-btn:hover .gb-arrow { transform: translateX(5px); }
+  .guide-btn:hover .gb-ico .ico { transform: rotate(-12deg) scale(1.1); }
+  .guide-photos:hover .g-main { transform: rotate(0deg) scale(1.02); }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .fan figure { transition: none; }
@@ -410,3 +460,5 @@ tr:last-child td { border-bottom: 0; }
 @keyframes appear { from { opacity: 0; transform: translateY(24px); } }
 @keyframes settle { from { transform: scale(1.18); } }
 @keyframes open { from { opacity: 0; clip-path: inset(14% 16% round 16px); } to { opacity: 1; clip-path: inset(0 round 16px); } }
+@keyframes g-main { from { transform: rotate(-3deg) scale(.94); } }
+@keyframes ring { from { box-shadow: 0 0 0 0 rgba(242,162,58,.55); } to { box-shadow: 0 0 0 18px rgba(242,162,58,0); } }
