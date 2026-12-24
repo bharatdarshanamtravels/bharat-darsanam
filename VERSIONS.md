@@ -5,6 +5,7 @@ Each number is also a git tag (`v1`, `v2`, ...) on GitHub, so the exact files ar
 
 | Version | Date | What changed | Commit |
 |---|---|---|---|
+| v21 | 24 Dec 2026 | Home and Rajasthan Odyssey pages now say the guide and founder are Jaipur-based, not from Sikar. | c918391 |
 | v20 | 24 Dec 2026 | Four new trip pages (Jaipur and Pushkar, Udaipur, Jodhpur and Jaisalmer, Jodhpur and Jawai), full 2-day plan on the Jaipur Weekend page, a "Rajasthan Trips" list in the header, and a new guide section with the Hampta Pass photo. Terms now say the balance is due 15 days before departure. | 11daf61 |
 | v19 | 24 Dec 2026 | Better for Google: clearer trip titles and headings, common questions on both trip pages, "8 days" everywhere, links between trip pages, smaller photos and a "page not found" page. | 363468d |
 | v18 | 24 Dec 2026 | Help for Google: descriptions no longer say "from Sikar", a bigger version of the new icon is linked, and sitemap dates are updated. Pages look the same. | f2f8467 |
