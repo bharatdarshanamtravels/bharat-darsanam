@@ -4,7 +4,7 @@ Website of Bharat Darshanam Travels (bharatdarshanamtravels.com). Tagline: "Jour
 
 ## Business context
 
-- Main focus now: Rajasthan trips, shown by a local (founder is from Sikar, a trained tourist guide). Mountain trips (Uttarakhand, Himachal, Ladakh, J&K) are being added, led by a BMC-certified team.
+- Main focus now: Rajasthan trips, shown by a local (founder is Jaipur-based, a trained tourist guide; on the website say "Jaipur-based", not "from Sikar"). Mountain trips (Uttarakhand, Himachal, Ladakh, J&K) are being added, led by a BMC-certified team.
 - Audience: 18–40, from metro, tier-1 and tier-2 cities. Mostly on mobile.
 - Trip types: fixed-departure group trips and private custom trips.
 - Price guide: Rajasthan 8 days ₹20,000–22,000 per person; Jaipur weekend (Delhi to Delhi) ₹6,000. Never invent prices, dates or inclusions; leave a clear TODO instead.
